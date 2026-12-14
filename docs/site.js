@@ -2,7 +2,7 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => document.querySelectorAll(selector)
 const url = new URL(location.href)
-const lang = [url.searchParams.get('lang'), ...(navigator.languages || []).map(l => l.split('-')[0]), 'en']
+const lang = [url.searchParams.get('lang'), 'en']
   .find(code => Object.hasOwn(translations,code))
 const t = translations[lang]
 const el = (tag,text) => {
