@@ -39,7 +39,7 @@ const film = $('#film')
 function movie(play) {
   $('#poster').hidden = true
   film.hidden = false
-  if (play) film.play().catch(() => {})
+  if (play) film.play().catch(() => { film.controls = true })
 }
 $('#poster').onclick = () => movie(true)
 film.addEventListener('ended', () => {
@@ -62,7 +62,7 @@ function gallery(first) {
   all('#tabs button').forEach((tab,i) => tab.setAttribute('aria-pressed',String(i===Math.floor(group/12))))
   for (let i=group; i<group+6; i++) {
     const button = el('button'), img = el('img')
-    img.src = shot(i)
+    img.src = 'media/thumbs/' + pad(i+1) + '.webp'
     img.loading = 'lazy'
     img.alt = label(i)
     img.width = 1280
