@@ -1,18 +1,18 @@
 <h1 align="center">Mengzi Story · Зомби на перемене!</h1>
 
 <p align="center">
-  <a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0"><img src="../docs/media/build.svg" alt="v1.18" width="100"></a> <a href="https://zuomian726.github.io/mengzi-story/play/"><img src="../docs/media/browser.svg" alt="Играть" width="110"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=ru#wechat"><img src="../docs/media/mini.svg" alt="Играть в WeChat" width="98"></a> <a href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html"><img src="../docs/media/offline.svg" alt="Играть офлайн" width="108"></a>
+  <a href="https://github.com/zuomian726/mengzi-story"><img src="../docs/media/build.svg" alt="v1.19" width="100"></a> <a href="https://zuomian726.github.io/mengzi-story/play/?lang=ru"><img src="../docs/media/browser.svg" alt="Играть" width="110"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=ru#wechat"><img src="../docs/media/mini.svg" alt="Играть в WeChat" width="98"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=ru#offline"><img src="../docs/media/offline.svg" alt="Играть офлайн" width="108"></a>
 </p>
 <p align="center">
   <a href="../README.md">English</a> | <a href="../i18n/README.de.md">Deutsch</a> | <a href="../i18n/README.es.md">Español</a> | <a href="../i18n/README.fr.md">Français</a> | <a href="../i18n/README.ja.md">日本語</a> | <a href="../i18n/README.ko.md">한국어</a> | <a href="../i18n/README.pt.md">Português</a> | <b>Русский</b> | <a href="../i18n/README.zh.md">中文</a>
 </p>
 
 <p align="center">
-  <b><a href="https://zuomian726.github.io/mengzi-story/play/">▶ Играть</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru#wechat">Играть в WeChat</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru">Страница игры</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru#movie">Геймплей · 0:36</a>　·　<a href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html">Играть офлайн</a></b>
+  <b><a href="https://zuomian726.github.io/mengzi-story/play/?lang=ru">▶ Играть</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru#wechat">Играть в WeChat</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru">Страница игры</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru#movie">Геймплей · 0:36</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=ru#offline">Играть офлайн</a></b>
 </p>
 
 <p align="center">
-  <a href="https://zuomian726.github.io/mengzi-story/play/"><img src="../docs/media/cover.png" alt="Mengzi Story · Зомби на перемене!" width="900"></a>
+  <a href="https://zuomian726.github.io/mengzi-story/play/?lang=ru"><img src="../docs/media/cover.png" alt="Mengzi Story · Зомби на перемене!" width="900"></a>
 </p>
 
 > «Почитайте про себя. Я скоро вернусь». Ты уже трижды прочитал текст, а учительницы всё нет. Вот она, на беговой дорожке школы Синъя, в кольце зомби. Мэнцзы, пора на помощь!
@@ -22,10 +22,6 @@
 <a href="../docs/media/wechat.jpg"><img align="right" alt="Играть в WeChat" src="../docs/media/wechat.jpg" width="172"></a>
 
 Отсканируй код через WeChat или нажми и удерживай его в WeChat. Откроется версия, доступная в WeChat.
-
-**Меню и озвучка на китайском · Клавиатура или сенсорный экран**
-
-Поверни телефон горизонтально. Нажми 开始游戏, а после заставки — 开始行动. Веди пальцем слева, чтобы двигаться. Три раза нажми 出招 справа для удара по земле.
 
 <br clear="both">
 
@@ -50,6 +46,10 @@
 
 ## Как играть
 
+**9 языков · Китайская озвучка · Клавиатура или сенсорный экран**
+
+Поверни телефон горизонтально. Нажми «Играть», а после заставки — «Вперёд!». Веди пальцем слева, чтобы двигаться. Три раза нажми Удар справа для удара по земле. Смени язык с помощью глобуса на главном экране или клавиши G.
+
 | Как играть | ⌨ | Как играть | ⌨ |
 | --- | --- | --- | --- |
 | Старт / пропуск / выход на поле | `Enter` | Спецприём | `L / E` |
@@ -57,7 +57,7 @@
 | Три удара | `J × 3` | Пауза | `P / Esc` |
 | Рывок | `K / Space` | Звук | `M` |
 
-[Играть офлайн](https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html) · Скачай HTML-файл и открой его в браузере на компьютере даже без интернета. Прогресс хранится в браузере. У сайта, локального файла и WeChat отдельные сохранения. Регистрация не нужна.
+[Играть офлайн](https://zuomian726.github.io/mengzi-story/?lang=ru#offline) · Скачай HTML-файл и открой его в браузере на компьютере даже без интернета. Прогресс хранится в браузере. У сайта, локального файла и WeChat отдельные сохранения. Регистрация не нужна.
 
 ## Сборка и тесты
 
@@ -72,5 +72,5 @@ node tests/run.cjs
 ---
 
 <p align="center">
-  🎮 <a href="https://github.com/zuomian726">watson</a> · <a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0">v1.18</a> · <a href="https://zuomian726.github.io/mengzi-story/?lang=ru">Страница игры</a>
+  🎮 <a href="https://github.com/zuomian726">watson</a> · <a href="https://github.com/zuomian726/mengzi-story">v1.19</a> · <a href="https://zuomian726.github.io/mengzi-story/?lang=ru">Страница игры</a>
 </p>

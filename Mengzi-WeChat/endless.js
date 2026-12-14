@@ -38,7 +38,7 @@ function createEndless(s,{spawn,warnCharge,effect,banner,sound,rand,zones,stages
     if(w%3===0&&!s.boss)bossDue=true
     // 后期增加耐久和伤害，限制移动速度、同屏数量、红圈与冲锋频率。
     anger=w-1
-    banner('第 '+w+' 波  ·  '+s.waveName,1.6)
+    banner('第 {0} 波  ·  {1}',1.6,w,s.waveName)
     if(w>1)sound('special')
   }
   function tune(e){
@@ -72,7 +72,7 @@ function createEndless(s,{spawn,warnCharge,effect,banner,sound,rand,zones,stages
     s.bossDefeated=false
     bossDue=false
     effect('ring',e.x,e.y,.6,'#ff475c',78)
-    banner(e.name+'来袭！',1.8)
+    banner('{0}来袭！',1.8,e.name)
     sound('boss')
   }
   function group(opening){

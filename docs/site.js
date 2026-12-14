@@ -2,9 +2,14 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => document.querySelectorAll(selector)
 const url = new URL(location.href)
-const lang = [url.searchParams.get('lang'), ...(navigator.languages || []).map(l => l.split('-')[0]), 'en']
+let saved
+try { saved = JSON.parse(localStorage.getItem('mengzi.school.v1')).language } catch (_) {}
+const lang = [url.searchParams.get('lang'), saved, ...(navigator.languages || [navigator.language]), 'en']
+  .map(l => String(l || '').split(/[-_]/)[0].toLowerCase())
   .find(code => Object.hasOwn(translations,code))
 const t = translations[lang]
+const gameUrl = location.protocol === 'file:' ? 'play/index.html' : 'play/'
+all('a[href="play/"]').forEach(a => { a.href = gameUrl + '?lang=' + lang })
 const el = (tag,text) => {
   const node = document.createElement(tag)
   if (text !== undefined) node.textContent = text

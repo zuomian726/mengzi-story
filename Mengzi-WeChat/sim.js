@@ -2,6 +2,7 @@
 
 // 所有坐标都在校园的世界坐标系内。渲染、音频与输入均由宿主负责。
 const rooms = require('./rooms')
+const {format} = require('./format')
 const {lineup, createTeam} = require('./team')
 const {createHorde} = require('./horde')
 const {createEndless} = require('./endless')
@@ -175,7 +176,7 @@ function compact(list) {
 }
 
 // 战斗画面和暂停页共用这份目标。所有时间来自战斗时钟，不另设定时器。
-function objective(s) {
+function objective(s, tr = format) {
   const cfg = stages[s.endless&&s.boss?s.boss.finisher:s.stage-1]
   const info = {kind:'', title:'', detail:'', dest:null, waypoint:null, seconds:0, person:null}
   const person = s.target
@@ -196,48 +197,49 @@ function objective(s) {
     info.dest = dest
     info.waypoint = step
     const room = rooms.names[person.scene]
-    info.title = (s.overtime ? '加时救援' : '救出' + person.name) + ' · ' + (s.overtime ? person.name : room)
-    if (locked) info.detail = '先离开门口，再转身穿过黄门'
-    else if (step !== dest) info.detail = '往' + dir + '绕过课桌，跟着黄箭头走'
-    else if (door) info.detail = '往' + dir + '穿过黄门，进入' + rooms.names[door.to]
-    else info.detail = '往' + dir + '走进黄圈，自动救人'
+    info.title = s.overtime ? tr('加时救援') + ' · ' + tr(person.name) : tr('救出{0} · {1}',person.name,room)
+    if (locked) info.detail = tr('先离开门口，再转身穿过黄门')
+    else if (step !== dest) info.detail = tr('往{0}绕过课桌，跟着黄箭头走',dir)
+    else if (door) info.detail = tr('往{0}穿过黄门，进入{1}',dir,rooms.names[door.to])
+    else info.detail = tr('往{0}走进黄圈，自动救人',dir)
   } else if (s.boss) {
     info.kind = 'boss'
     info.dest = info.waypoint = s.boss
-    info.title = '击退' + cfg.bossName
-    info.detail = s.boss.cast > 0 ? (s.overtime?'加时 · ':'')+cfg.ultimate+'！'+cfg.evade :
-      s.overtime ? '加时伤害翻三倍，集中攻击首领' :
-      s.boss.marks ? '点名了！走出红圈再反击' :
-      s.boss.warn || s.boss.charge ? '横向躲开红线，再靠近连打' :
-      s.energy >= 100 ? '必杀可用 ×' + Math.floor(s.energy/100) + '，点一下释放' : '靠近连打，躲开红圈和弹幕'
+    info.title = tr('击退{0}',cfg.bossName)
+    info.detail = s.boss.cast > 0 ? (s.overtime?tr('加时')+' · ':'')+tr('{0}！{1}',cfg.ultimate,cfg.evade) :
+      s.overtime ? tr('加时伤害翻三倍，集中攻击首领') :
+      s.boss.marks ? tr('点名了！走出红圈再反击') :
+      s.boss.warn || s.boss.charge ? tr('横向躲开红线，再靠近连打') :
+      s.energy >= 100 ? tr('必杀可用 ×{0}，点一下释放',Math.floor(s.energy/100)) : tr('靠近连打，躲开红圈和弹幕')
   } else if (s.endless) {
     info.kind = 'survive'
     info.seconds = Math.ceil(s.waveLeft - 1e-8)
-    info.title = s.horde.active ? '首领已退 · 撑过反扑' : '第 '+s.wave+' 波 · '+s.waveName
-    info.detail = s.horde.active ? '丧尸强化！用冲刺和必杀脱围' : s.waveHint
+    info.title = s.horde.active ? tr('首领已退 · 撑过反扑') : tr('第 {0} 波',s.wave)+' · '+tr(s.waveName)
+    info.detail = s.horde.active ? tr('丧尸强化！用冲刺和必杀脱围') : tr(s.waveHint)
   } else if (!s.bossDefeated) {
     info.kind = 'survive'
     info.seconds = Math.max(0, Math.ceil(cfg.bossAt - s.time))
     const mins = Math.floor(info.seconds / 60), secs = info.seconds % 60
-    info.title = '距' + cfg.bossName + '登场 ' + ('0' + mins).slice(-2) + ':' + ('0' + secs).slice(-2)
-    info.detail = '已救齐！不用换房，继续走位打怪'
+    info.title = tr('距{0}登场 {1}',cfg.bossName,('0' + mins).slice(-2) + ':' + ('0' + secs).slice(-2))
+    info.detail = tr('已救齐！不用换房，继续走位打怪')
   } else if (left) {
     info.kind = 'hold'
     info.seconds = left
-    info.title = '首领已退！再坚持 ' + left + ' 秒'
-    info.detail = s.horde.overlap ? '双重尸潮！留好冲刺和必杀' :
-      s.horde.revenge ? '撑过反扑，避开围攻' :
-      s.horde.final ? '最后尸潮！活下来就能过关' : '保持移动，最后 20 秒还有尸潮'
+    info.title = tr('首领已退！再坚持 {0} 秒',left)
+    info.detail = s.horde.overlap ? tr('双重尸潮！留好冲刺和必杀') :
+      s.horde.revenge ? tr('撑过反扑，避开围攻') :
+      s.horde.final ? tr('最后尸潮！活下来就能过关') : tr('保持移动，最后 20 秒还有尸潮')
   } else {
     info.kind = 'clear'
-    info.title = '本关完成'
-    info.detail = '师生已救齐，首领已击退'
+    info.title = tr('本关完成')
+    info.detail = tr('师生已救齐，首领已击退')
   }
   return info
 }
 
 function create(options) {
   options = options || {}
+  const tr = options.tr || format
   // 战斗与粒子使用不同的随机序列，低帧率时减少粒子不影响掉落。
   let seed = options.seed == null ? Math.floor(Math.random() * 4294967296) : options.seed >>> 0
   let visualSeed = 129
@@ -329,8 +331,8 @@ function create(options) {
     if (s.events.indexOf(id) < 0) s.events.push(id)
   }
 
-  function banner(text, seconds) {
-    s.banner = text
+  function banner(text, seconds, ...args) {
+    s.banner = tr(text, ...args)
     s.bannerTime = seconds || 2
   }
 
@@ -589,7 +591,7 @@ function create(options) {
     const wave = Math.min(s.waves, Math.floor(s.time / (duration / s.waves)) + 1)
     if (wave !== s.wave) {
       s.wave = wave
-      banner('第 ' + wave + ' 波  ·  ' + waves[wave - 1])
+      banner('第 {0} 波  ·  {1}', 2, wave, waves[wave - 1])
     }
     if (s.time >= elites[eliteIndex]) {
       spawn(eliteIndex % 2 ? 'tank' : 'runner', true)
@@ -602,7 +604,7 @@ function create(options) {
       const dir = p.face || 1
       s.boss = spawn('boss', false, p.x + dir * Math.min(246, s.width * 0.36), p.y - 45)
       effect('ring', s.boss.x, s.boss.y, 0.6, INK.danger, 78)
-      banner(config.bossName + '出现了！', 2.4)
+      banner('{0}出现了！', 2.4, config.bossName)
       sound('boss')
     }
     // 从第二关开始，落地前的光圈提醒玩家及时换位。救援加时不再产生新光圈。
@@ -732,7 +734,7 @@ function create(options) {
     if (e.slam && (kind === 'smash' || kind === 'dash' || kind === 'rescue' || kind === 'super')) {
       e.slam.dead = true
       e.slam = null
-      label(e.x, e.y - 43, '打断！', '#9dffed')
+      label(e.x, e.y - 43, tr('打断！'), '#9dffed')
     }
     const boost = 1 + (boosts[kind] || 0) * (kind === 'dash' ? mastery.speed : mastery[kind] || 0)
     const support = e.type === 'boss' && s.time >= duration && s.saved === allTeachers.length ? 3 : 1
@@ -741,7 +743,7 @@ function create(options) {
       if (kind === 'dash') {
         p.cd = Math.max(0, p.cd - 2)
         p.hp = Math.min(p.maxHp, p.hp + 10)
-        label(p.x, p.y - 38, '破甲反击！', '#88ffd4')
+        label(p.x, p.y - 38, tr('破甲反击！'), '#88ffd4')
         sound('special')
       }
       e.rush = false
@@ -811,7 +813,7 @@ function create(options) {
     if (p.hp <= 0 || p.hp >= p.maxHp) return
     const gained = Math.min(value, p.maxHp - p.hp)
     p.hp += gained
-    label(p.x, p.y - (source === '吸血' ? 49 : 33), source + ' +' + gained, '#82ffb1')
+    label(p.x, p.y - (source === '吸血' ? 49 : 33), tr(source) + ' +' + gained, '#82ffb1')
     effect('ring', p.x, p.y + 7, 0.32, '#60eca6', 23)
   }
   function hurt(amount) {
@@ -896,7 +898,7 @@ function create(options) {
     }
     s.teachers = allTeachers.filter(t => !t.saved && t.scene === s.scene)
     effect('ring', p.x, p.y, 0.38, '#fff9a0', 65)
-    banner('进入' + rooms.names[s.scene], 1.3)
+    banner('进入{0}', 1.3, rooms.names[s.scene])
     sound('special')
   }
 
@@ -922,7 +924,7 @@ function create(options) {
     effect('ring', a.x, a.y, .49, '#88ffdf', 30)
     sparks(a.x, a.y - 7, '#88ffdf', 7)
     const message=effect('text',a.x,a.y-20,1.1,'#a2ffe3')
-    message.text=a.name+'已撤离'
+    message.text=tr('{0}已撤离',a.name)
   }
 
   function rescueTeachers() {
@@ -950,8 +952,8 @@ function create(options) {
       // 救援后的援军从视野边缘进入。
       rescueUntil = s.time + 2.35
       reinforceAt = s.time + 0.45
-      banner('救出' + t.name + '！' + t.bonus, 2.8)
-      label(t.x, t.y - 24, '救援成功', '#fff370')
+      banner('救出{0}！{1}', 2.8, t.name, t.bonus)
+      label(t.x, t.y - 24, tr('救援成功'), '#fff370')
       sound('special')
       sound('heal')
       const range = Math.sqrt(s.width * s.width + s.height * s.height) * 0.5 + t.r
@@ -1097,7 +1099,7 @@ function create(options) {
     effect('ring', p.x, p.y, 0.4, '#ff824f', range * 0.87)
     effect('ring', p.x, p.y, 0.28, '#ffffff', range * 0.64)
     sparks(p.x, p.y, '#ffe348', 12)
-    label(p.x, p.y - 41, '超必杀！', '#ffe348')
+    label(p.x, p.y - 41, tr('超必杀！'), '#ffe348')
     s.shake = 7
     for (let i = 0; i < shots.length; i++) if (shots[i].type === 'orb') shots[i].dead = true
     clearZones()
@@ -1351,7 +1353,7 @@ function create(options) {
     e.action=1.1
     e.kx=e.ky=0
     sound('special')
-    banner(e.ultimate+'！'+move[3], e.cast)
+    banner('{0}！{1}', e.cast, e.ultimate, move[3])
     for(const pos of move[2]){
       const x=p.x+pos[0], y=p.y+pos[1]
       const f=effect('circle',x,y,e.cast,'#ff355e',move[1])

@@ -12,6 +12,7 @@ function makeField(a,d){
   const c=a.ctx
   const {rect,frame,oval,ring,txt,icon,panel,area,hot,btn,shadow,bar,veil,line,numbers}=d
   const sprite=a.sprites.draw
+  const measure=d.width
   const cache=[]
   function map(scene){
     if(scene==='yard')return a.campus
@@ -39,11 +40,11 @@ function makeField(a,d){
     }
     c.globalAlpha=1
     const h=dir==='south'?28:dir==='north'?-31:-34
-    const label=sceneNames[to],wid=label.length*12.8+32
+    const label=sceneNames[to],wid=Math.min(130,measure(label,12.5)+32)
     frame(-wid/2,h-11,wid,22,INK,2)
     if(best)frame(-wid/2+2,h-9,wid-4,18,'#9a311a',1.5)
     icon('arrow',-wid/2+12,h,12,theta)
-    txt(label,8,h+.5,12.5,best?SUN:WHITE)
+    txt(label,8,h+.5,12.5,best?SUN:WHITE,0,'center',wid-30)
     if(dir!=='south')icon('arrow',0,-6+pulse*2,16,theta)
     else icon('arrow',0,2+pulse*2,16,theta)
     c.restore()
@@ -86,7 +87,7 @@ function makeField(a,d){
       frame(x,y,51,24,INK,2)
       frame(x+1.5,y+1.5,48,21,urgent?'#b7352d':'#323457',1.5)
       icon(o.skill.icon,x+10.5,y+10.2,14)
-      txt(seconds+'秒',x+33,y+10.5,11.8,urgent?accent:WHITE,0,'center',30)
+      txt(seconds+a.tr('秒'),x+33,y+10.5,11.8,urgent?accent:WHITE,0,'center',30)
       rect(x+4,y+19,43,2.5,'#191638')
       rect(x+4,y+19,Math.max(1,43*o.remaining/assistSeconds),2.5,accent)
     }
@@ -104,12 +105,12 @@ function makeField(a,d){
   function tagThreshold(s){return a.T+tagFloor(s)+(s.boss?43:55)}
   function labelPerson(t,tm,below){
     const lx=t.x,ly=t.y+(below?46:-54)+Math.sin(tm*5)*2
-    const width=t.name.length*13+32
+    const width=Math.min(108,measure(t.name,12.5)+32)
     frame(lx-width/2,ly-11,width,22,INK,2)
     frame(lx-width/2+2,ly-9,width-4,18,SUN,1.6)
     frame(lx-width/2+4,ly-8,16,16,'#e53c37',1.5)
     txt('!',lx-width/2+12,ly+.3,15,WHITE)
-    txt(t.name,lx+9,ly+1,12.5,INK)
+    txt(t.name,lx+9,ly+1,12.5,INK,0,'center',width-30)
     const side=below?-1:1
     rect(lx-5,ly+11*side,10,3*side,INK);rect(lx-3,ly+14*side,6,3*side,INK);rect(lx-2,ly+11*side,4,2*side,SUN)
   }
@@ -149,15 +150,16 @@ function makeField(a,d){
     const {x,skill}=o
     const y=o.y-45-(.5-o.cast)*14,sx=x+ox,sy=y+oy
     // 技能名只短暂显示一条，避开主角、首领和上下操作区。
-    if(sy<a.T+125||sy>a.H-a.B-95||sx<a.L+40||sx>a.W-a.R-40)return false
-    if(sy<timerFloor(s,sx+36)+12||sy>a.H-a.B-207&&sx>a.W-a.R-150)return false
+    const width=clamp(measure(skill.name,11.5)+28,68,110)
+    if(sy<a.T+125||sy>a.H-a.B-95||sx<a.L+width/2+6||sx>a.W-a.R-width/2-6)return false
+    if(sy<timerFloor(s,sx+width/2+2)+12||sy>a.H-a.B-207&&sx>a.W-a.R-150)return false
     if(Math.abs(x-s.player.x)<50&&Math.abs(y-s.player.y)<37)return false
     if(s.boss&&Math.abs(x-s.boss.x)<89&&Math.abs(y-s.boss.y)<92)return false
     c.save();c.globalAlpha=clamp(o.cast*8,0,1)
-    frame(x-34,y-10,68,20,INK,2)
-    rect(x-29,y+8,58,2,skill.color)
-    icon(skill.icon,x-23,y,14)
-    txt(skill.name,x+7,y+.5,11.5,WHITE)
+    frame(x-width/2,y-10,width,20,INK,2)
+    rect(x-width/2+5,y+8,width-10,2,skill.color)
+    icon(skill.icon,x-width/2+11,y,14)
+    txt(skill.name,x+8,y+.5,11.5,WHITE,0,'center',width-24)
     c.restore()
     return true
   }
@@ -308,7 +310,7 @@ function makeField(a,d){
       ring(x,y,r*.93,WHITE,1.5)
     }else if(type==='text'){
       if(f.text.length<5||f.text[0]==='-')txt(f.text,x,y-Math.sin(z*3)*7,12+(1-z)*3,col,2.6)
-      else txt(f.text,x,y-10,16,col,3)
+      else txt(f.text,x,y-10,16,col,3,'center',155)
     }else if(type==='warn'){
       c.globalAlpha=.34+z*.38;line(x,y,f.x2,f.y2,21,'#f80031');line(x,y,f.x2,f.y2,2.5,'#fff18c')
       c.translate(x,y);c.rotate(angle(f.x2-x,f.y2-y))
@@ -332,7 +334,7 @@ function makeField(a,d){
           const theta=i*Math.PI/2,dx=Math.cos(theta),dy=Math.sin(theta)
           line(x+dx*(f.r-10),y+dy*(f.r-10),x+dx*(f.r+5),y+dy*(f.r+5),4,WHITE)
         }
-        txt('点名 ×'+f.mark,x,y-f.r-10,13,SUN,3)
+        txt(a.tr('点名 ×{0}',f.mark),x,y-f.r-10,13,SUN,3)
       }
     }else if(type==='bolt'){
       const nx=(f.x2-x)/6,ny=(f.y2-y)/6
@@ -423,7 +425,7 @@ function makeField(a,d){
       if(clear(x,y-31)){
         const n=Math.min(goal.value,Math.ceil(s.player.maxHp-s.player.hp))
         frame(x-35,y-42,70,19,INK,2)
-        txt('回血 +'+n,x,y-32,12.5,mint)
+        txt(a.tr('回血')+' +'+n,x,y-32,12.5,mint,0,'center',63)
       }
     }
     if(dist<16)return
@@ -447,7 +449,7 @@ function makeField(a,d){
     frame(cx-38,my-12,76,24,INK,3)
     frame(cx-36,my-10,72,20,'#126352',2)
     icon('heartLife',cx-25,my,17)
-    txt(detour(s)?'绕桌回血':'拾取爱心',cx+9,my+.5,11.5,WHITE)
+    txt(detour(s)?'绕桌回血':'拾取爱心',cx+9,my+.5,11.5,WHITE,0,'center',49)
     const fx=cx+nx*48,fy=my+ny*24
     oval(fx,fy,22,22,INK);healArrow(fx,fy,theta,.9)
   }
@@ -488,10 +490,10 @@ function makeField(a,d){
     if(sy<a.T+144&&sx<a.L+138)sx=a.L+148
     if(sy<a.T+155&&s.pending&&sx>right-143)sx=right-154
     const text=boss?s.bossName:dest.to?sceneNames[dest.to]:isPerson?dest.name:q.dest===s.entryLocked?'离开门口':'绕过课桌'
-    const width=24+text.length*12
+    const width=Math.min(96,16+measure(text,12.5))
     frame(sx-width/2,sy-12,width,24,INK,2)
     frame(sx-width/2+2,sy-10,width-4,20,boss?'#b61d41':'#a64817',1.5)
-    txt(text,sx,sy+1,12.5,WHITE)
+    txt(text,sx,sy+1,12.5,WHITE,0,'center',width-12)
     const fx=sx+dx*(width*.5+10),fy=sy+dy*22
     oval(fx,fy,22,22,INK);icon('arrow',fx,fy,16,theta+Math.PI/2)
   }
@@ -500,7 +502,7 @@ function makeField(a,d){
     const danger=q.kind==='boss'
     const accent=danger?'#ff7359':q.person?SUN:'#75f8c9'
     const badge=danger?'#a42b4a':q.person?'#984120':'#146454'
-    const left=tx-w/2,loc=sceneNames[s.scene],side=loc.length===5?76:66
+    const left=tx-w/2,loc=sceneNames[s.scene],side=clamp(measure(loc,11.8)+12,62,82)
     frame(left,y-25,w,50,INK,3)
     frame(left+2,y-23,w-4,46,'#3b3a62',2)
     frame(left+4,y-21,w-8,42,'#24213f',2)
@@ -585,7 +587,7 @@ function makeField(a,d){
       for(let i=0;i<10;i++)rect(-W*(u*1.55-i%3*.12),i*H/10,W,H/10+1,INK)
     }
     if(a.page==='battle'){
-      const q=objective(s)
+      const q=objective(s,a.tr)
       guidance(s,ox,oy,q)
       hud(q,ox,oy)
     }
@@ -605,7 +607,7 @@ function makeField(a,d){
     if(special){
       icon('bolt',x-13,y-10,15)
       txt(charges+'/3',x+6,y-9,14,WHITE,2.5)
-      txt(full?'已满':s.energy%100+'%',x,y+6,11.5,full?SUN:WHITE,2)
+      txt(full?'已满':s.energy%100+'%',x,y+6,11.5,full?SUN:WHITE,2,'center',43)
       frame(x-31,y-43,62,11,INK,2)
       for(let i=0;i<3;i++){
         const left=x-28+i*19,n=clamp(s.energy-i*100,0,100)*.17
@@ -614,8 +616,8 @@ function makeField(a,d){
       }
     }else if(ready)icon('wings',x,y-4,23)
     else txt((4-pct*4).toFixed(1),x,y-3,15,WHITE,2.5)
-    const label=a.touch?name:(special?'L ':'K ')+name
-    txt(label,x,y+z-6,13,special&&ready?SUN:WHITE,3)
+    const label=(a.touch?'':special?'L ':'K ')+a.tr(name)
+    txt(label,x,y+z-6,13,special&&ready?SUN:WHITE,3,'center',66)
     area(id,x-z-3,y-z-3,2*z+6,2*z+8)
   }
   function attackButton(x,y,s){
@@ -643,7 +645,7 @@ function makeField(a,d){
     const scale=held?31:active?37:34
     icon('fist',0,-11,scale,-.19)
     if(ready&&(active||teaching))icon('shine',23,-15,7+k*5)
-    txt(a.touch?'出招':'J 出招',0,15,16,WHITE,3.5)
+    txt((a.touch?'':'J ')+a.tr('出招'),0,15,16,WHITE,3.5,'center',58)
     // 数字点亮下一段，第三段红色按钮提示震地可打断重砸。
     for(let i=1;i<=3;i++){
       const bx=(i-2)*19,by=i===next?32:34
@@ -670,9 +672,12 @@ function makeField(a,d){
     }
     rect(-W,-62,W*2,3,SUN);rect(-W,59,W*2,3,SUN)
     sprite(c,s.endless?s.boss.model:st.bossModel,-148,96,202,1,a.t*7,0)
-    txt(s.endless?'无尽  ·  第 '+s.wave+' 波  ·  首领来袭':st.stage===8?'最 终 首 领':'第 '+st.stage+' 关  ·  首领来袭',82,-39,17,WHITE,3)
-    txt((s.endless?s.bossName:st.bossName).split('').join(' '),82,0,42,SUN,7)
-    txt((s.endless?s.boss.ultimate:st.ultimate)+'   ·   '+(st?st.evade:'避开红圈'),82,39,15,WHITE,3)
+    const heading=s.endless?a.tr('无尽  ·  第 {0} 波  ·  首领来袭',s.wave):
+      st.stage===8?'最 终 首 领':a.tr('第 {0} 关  ·  首领来袭',st.stage)
+    const name=a.tr(s.endless?s.bossName:st.bossName)
+    txt(heading,82,-39,17,WHITE,3,'center',278)
+    txt(a.lang==='zh'?name.split('').join(' '):name,82,0,42,SUN,7,'center',272)
+    txt(a.tr(s.endless?s.boss.ultimate:st.ultimate)+'   ·   '+a.tr(st?st.evade:'避开红圈'),82,39,15,WHITE,3,'center',288)
     icon('shine',-234,-55,17);icon('shine',231,23,24)
     c.restore()
   }
@@ -699,8 +704,8 @@ function makeField(a,d){
       rect(-58-off,13,3,5,accent)
       rect(-58+off-3,13,3,5,accent)
     }
-    txt('第 '+s.stage+' 关',-58,16.5,11.5,'#ffe6ac')
-    txt(last?'最后尸潮':'反扑尸潮',-58,32,17,WHITE,2.5)
+    txt(a.tr('第 {0} 关',s.stage),-58,16.5,11.5,'#ffe6ac',0,'center',55)
+    txt(last?'最后尸潮':'反扑尸潮',-58,32,17,WHITE,2.5,'center',78)
     // 数字仅在每秒切换时短暂放大。最后五秒换色，避免整屏反复闪烁。
     const counter=last?timeText(seconds):('0'+seconds).slice(-2)
     const size=last?(urgent?3.56:3.32)+.32*pop:4.1+.43*pop
@@ -715,13 +720,13 @@ function makeField(a,d){
       frame(-75,53,150,22,wave.overlap?'#992144':'#393151',2)
       if(wave.overlap){
         const n=Math.max(1,Math.ceil(wave.revenge-1e-8))
-        txt('反扑尸潮',-29,64.5,14,WHITE)
+        txt('反扑尸潮',-29,64.5,14,WHITE,0,'center',77)
         numbers(('0'+n).slice(-2),28,64,2.3,n<=5?SUN:WHITE)
         txt('秒',54,64.5,13.5,WHITE)
       }else if(s.overtime){
-        txt(s.saved<3?'加时救援':'加时反扑',0,64.5,14,SUN)
+        txt(s.saved<3?'加时救援':'加时反扑',0,64.5,14,SUN,0,'center',140)
       }else{
-        txt('关卡剩余',-38,64.5,13,'#ffe4af')
+        txt('关卡剩余',-38,64.5,13,'#ffe4af',0,'center',65)
         numbers(timeText(Math.ceil(s.duration-s.time)),33,64,2.05,WHITE)
       }
     }
@@ -744,13 +749,13 @@ function makeField(a,d){
     frame(-113,8,226,40,'#272551',2)
     frame(-110,10,80,32,'#263876',2)
     emblem(d,-89,17,.76)
-    txt('无尽',-57,17.5,12.5,'#98ffeb')
+    txt('无尽',-57,17.5,12.5,'#98ffeb',0,'center',44)
     numbers(elapsed,-70,33,Math.min(2.33,74/(elapsed.length*6-1)),WHITE)
     frame(-26,10,75,15,'#5c43af',2)
-    txt('第 '+s.wave+' 波',11.5,17.8,12.3,WHITE,0,'center',70)
+    txt(a.tr('第 {0} 波',s.wave),11.5,17.8,12.3,WHITE,0,'center',70)
     txt(s.waveName,11.5,34,14.5,SUN,0,'center',76)
     frame(53,10,57,32,urgent?'#b02945':'#164865',2)
-    txt('剩余',81.5,17.5,11.8,urgent?'#fff2b0':accent)
+    txt('剩余',81.5,17.5,11.8,urgent?'#fff2b0':accent,0,'center',50)
     numbers(('0'+seconds).slice(-2),74,33,2.25+.32*pulse,urgent?SUN:WHITE)
     txt('秒',97,34,11.5,WHITE)
     rect(-106,44,212,2.5,INK)
@@ -761,7 +766,7 @@ function makeField(a,d){
       frame(-82,52,164,32,INK,3)
       frame(-79,54,158,27,n<=5?'#bc1e3c':'#982047',2)
       icon('skull',-63,66,19)
-      txt('反扑尸潮',-19,66,14,WHITE)
+      txt('反扑尸潮',-19,66,14,WHITE,0,'center',66)
       numbers(('0'+n).slice(-2),30,66,2.4,n<=5?SUN:WHITE)
       txt('秒',56,66,13,SUN)
       rect(-72,77,144,2,INK)
@@ -777,7 +782,7 @@ function makeField(a,d){
     frame(lx+15,py+3,161,38,'#464875',2)
     bar(lx+41,py+6,131,16,p.hp/p.maxHp,'#fa435d','#af1b49','#ff9b83')
     bar(lx+42,py+25,130,11,s.xp/s.need,'#29ceff','#2177ec','#95ffff')
-    txt('击败 '+s.xp+' / '+s.need+' 升级',lx+108,py+30.9,10,WHITE,2)
+    txt(a.tr('击败 {0} / {1} 升级',s.xp,s.need),lx+108,py+30.9,10,WHITE,2,'center',120)
     txt(s.lowHealth?'生命告急':a.store.name,lx+61,py+15,10.4,s.lowHealth?'#fff186':WHITE,2,'left',49)
     txt(Math.ceil(p.hp)+'/'+p.maxHp,lx+166,py+15,10,WHITE,2,'right',51)
     icon('heartLife',lx+50,py+14,s.lowHealth?18+1.6*Math.sin(t*2.8):16)
@@ -790,7 +795,7 @@ function makeField(a,d){
     if(s.nextTimeUpgrade){
       const seconds=Math.ceil(s.nextTimeUpgrade-t)
       frame(lx+48,py+42,128,15,back,2)
-      txt('再存活 '+seconds+' 秒升级',lx+112,py+50,11,seconds<=3?SUN:'#9cffe1')
+      txt(a.tr('再存活 {0} 秒升级',seconds),lx+112,py+50,11,seconds<=3?SUN:'#9cffe1',0,'center',121)
     }
     const ui=upperRight(s),{bx,by}=ui
     if(s.endless)endlessClock(s,ui)
@@ -799,9 +804,9 @@ function makeField(a,d){
       frame(tx-61,T+5,122,45,INK,4)
       frame(tx-58,T+8,116,39,bezel,3)
       const secs=Math.ceil(Math.max(0,s.duration-t))
-      if(s.overtime)txt(s.saved<3?'加 时 救 援':'加 时 决 战',tx,T+22,15,'#ff917d')
+      if(s.overtime)txt(s.saved<3?'加 时 救 援':'加 时 决 战',tx,T+22,15,'#ff917d',0,'center',107)
       else numbers(timeText(secs),tx,T+22,2.72,secs<=15?'#ff796c':WHITE)
-      txt('第 '+s.stage+' 关  ·  '+s.wave+'/'+s.waves+' 波',tx,T+41,11.5,SUN)
+      txt(a.tr('第 {0} 关  ·  {1}/{2} 波',s.stage,s.wave,s.waves),tx,T+41,11.5,SUN,0,'center',110)
     }
     frame(bx-159,by,116,36,back,3)
     icon('skull',bx-144,by+17.5,20)
@@ -812,7 +817,7 @@ function makeField(a,d){
     btn('pause',bx-18,by+16,33,32,'','navy','pause')
     assistTimers(s,ui)
     if(ui.upgrade){
-      const text=(a.touch?'':'U ')+'选技能 ×'+s.pending
+      const text=(a.touch?'':'U ')+a.tr('选技能 ×{0}',s.pending)
       btn('upgrade',rx-61,by+60,117,32,text,'sun',null,14)
     }
     if(s.boss){
@@ -828,7 +833,7 @@ function makeField(a,d){
         frame(tx-91,ty+30,182,24,INK,2)
         frame(tx-89,ty+31,178,20,'#b22247',2)
         rect(tx-87,ty+50,174*(1-boss.cast/boss.castMax),3,SUN)
-        txt('大招 · '+boss.ultimate,tx,ty+41,14,WHITE,2)
+        txt(a.tr('大招 · {0}',boss.ultimate),tx,ty+41,14,WHITE,2,'center',170)
       }
     }
     if(s.combo>=3&&s.comboTime>0){
@@ -840,9 +845,10 @@ function makeField(a,d){
       const label=n+'',adj=Math.max(1,label.length)*8.2
       txt(label,0,2,31,'#f24230',5)
       txt(label,-1,-1,31,n>49?'#ffae26':SUN,3)
-      txt('连击',adj+19,0,16,WHITE,3.6)
-      frame(-adj-2,16,adj*2+40,5,INK,1)
-      rect(-adj-1,17,(adj*2+38)*s.comboTime/2.2,2.7,'#ffa827')
+      const comboWidth=clamp(measure('连击',16)+6,38,66)
+      txt('连击',adj+comboWidth/2,0,16,WHITE,3.6,'center',comboWidth-6)
+      frame(-adj-2,16,adj*2+comboWidth+2,5,INK,1)
+      rect(-adj-1,17,(adj*2+comboWidth)*s.comboTime/2.2,2.7,'#ffa827')
       c.restore()
     }
     const selected=skills.filter(k=>s.ranks[k.id]>0)
@@ -854,7 +860,7 @@ function makeField(a,d){
       if(rank>1)txt(tier?'+'+tier:rank,px+step/2-1,listY+6,8,tier?SUN:WHITE,2,'right',step-1)
     })
     const available=rx-168-lx-108
-    const width=Math.min(313,available)
+    const width=Math.min(a.lang==='zh'?313:366,available)
     const messageX=Math.min(tx,rx-168-width/2)
     mission(q,messageX,H-B-30,width)
     const joy=a.joy,xx=joy?joy.x:lx+52,yy=joy?joy.y:H-B-62
@@ -878,7 +884,9 @@ function makeField(a,d){
     const toastY=avoid?T+82:H-B-96
     if(a.thanksTime>0&&a.thanks&&!(avoid&&s.boss)){
       const npc=a.thanks
-      const phrases={teacher0:a.store.name+'，老师太感动了！',student0:'呜哇！你救了我！',teacher1:'谢谢你！满分，满分！',student1:a.store.name+'，你是我的英雄！',teacher2:'好样的！谢谢你！',teacher3:'谢谢你！我要画下这一幕！',teacher4:'太棒了！谢谢你救了我！',teacher5:a.store.name+'，谢谢你！',student2:'得救啦！抱一个！'}
+      const phrases={teacher0:'{0}，老师太感动了！',student0:'呜哇！你救了我！',teacher1:'谢谢你！满分，满分！',
+        student1:'{0}，你是我的英雄！',teacher2:'好样的！谢谢你！',teacher3:'谢谢你！我要画下这一幕！',
+        teacher4:'太棒了！谢谢你救了我！',teacher5:'{0}，谢谢你！',student2:'得救啦！抱一个！'}
       const rise=2.55-a.thanksTime,progress=clamp(rise*6.5,0,1)
       c.save()
       c.globalAlpha=Math.min(1,a.thanksTime*3.5)
@@ -889,12 +897,12 @@ function makeField(a,d){
       const skill=npc.skill||(friend&&friend.skill)
       frame(-75,-33,206,66,INK,4)
       frame(-72,-30,200,60,'#fff4cf',3)
-      txt(phrases[npc.id],28,-17,14.5,INK,0,'center',184)
-      txt(npc.name+'  ·  '+npc.bonus,28,1,11.8,'#ac2846',0,'center',184)
+      txt(a.tr(phrases[npc.id],a.store.name),28,-17,14.5,INK,0,'center',184)
+      txt(a.tr(npc.name)+'  ·  '+a.tr(npc.bonus),28,1,11.8,'#ac2846',0,'center',184)
       if(skill){
         frame(-43,10,142,18,'#253559',2)
         icon(skill.icon,-30,19,14)
-        txt('助战 '+assistSeconds+' 秒 · '+skill.name,35,19.5,12,WHITE,0,'center',119)
+        txt(a.tr('助战 {0} 秒 · {1}',assistSeconds,skill.name),35,19.5,12,WHITE,0,'center',119)
       }
       oval(-105,1,78,78,INK);oval(-105,1,72,72,'#ff9c90')
       sprite(c,npc.id,-105,43+wobble*3,85+Math.sin(Math.PI*progress)*22,1,12*a.t,0,0,0,'thanks')
@@ -917,9 +925,9 @@ function makeField(a,d){
         line(x+3*sign,y-5,x-2*sign,y,3,SUN)
         line(x+3*sign,y+5,x-2*sign,y,3,SUN)
       }
-      txt('下波 · '+s.nextWaveName,messageX,y+.5,14.5,'#ffed94',0,'center',w-42)
+      txt(a.tr('下波 · {0}',s.nextWaveName),messageX,y+.5,14.5,'#ffed94',0,'center',w-42)
     }else if(!avoid&&s.bannerTime>0&&s.banner&&!(s.boss&&s.boss.cast)){
-      const ww=Math.min(320,s.banner.length*15.5+38,available)
+      const ww=Math.min(360,measure(s.banner,15)+38,available)
       const mx=Math.min(tx,rx-168-ww/2)
       const y=H-B-78
       c.globalAlpha=clamp(s.bannerTime*3,0,1)
@@ -928,7 +936,7 @@ function makeField(a,d){
       c.globalAlpha=1
     }
     if(a.introFx>0)entrance()
-    if(a.noteTime>0)txt(a.note,tx,H*.32,16,SUN,4)
+    if(a.noteTime>0)txt(a.note,tx,H*.32,16,SUN,4,'center',W-88)
   }
   return scene
 }

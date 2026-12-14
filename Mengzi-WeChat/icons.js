@@ -8,6 +8,12 @@ const colours = {
   v:'#9152ed',V:'#f5abff',t:'#7641ac'
 }
 const pixels = {
+  globe:[
+    '....WWWWW....','..WW..W..WW..','.W..W...W..W.','.W.W.....W.W.',
+    'W..W.....W..W','W..W.....W..W','WWWWWWWWWWWWW','W..W.....W..W',
+    'W..W.....W..W','.W.W.....W.W.','.W..W...W..W.','..WW..W..WW..','....WWWWW....'
+  ],
+  check:['.........XX','........XXX','.......XXX.','XX....XXX..','XXX..XXX...','.XXXXXX....','..XXXX.....','...XX......'],
   fist:[
     '......XXX.......',
     '...XXXWWPXXXX...',

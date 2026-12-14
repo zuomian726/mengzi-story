@@ -1,0 +1,30 @@
+'use strict'
+// 对应原版两个音轨的七段字幕，时间点沿用 script-data.js。
+module.exports={
+ '一班语文课':['Chinese class','国語の授業','국어 시간','Sprachstunde','Cours de chinois','Clase de chino','Aula de chinês','Урок языка'],
+ '校园广播':['School PA','校内放送','교내 방송','Durchsage','Annonce','Megafonía','Alto-falante','Объявление'],
+ '老师离开':['Teacher leaves','先生の外出','선생님의 외출','Kurz weg','Le départ','La salida','A saída','Учитель ушёл'],
+ '漫长的等待':['Still waiting','まだかな','긴 기다림','Langes Warten','L’attente','La espera','A espera','Ожидание'],
+ '走廊探险':['Empty halls','廊下の探索','텅 빈 복도','Leere Flure','Couloirs vides','Pasillos vacíos','Corredor vazio','Пустой коридор'],
+ '操场告急':['Yard in peril','校庭の危機','위험한 운동장','Hof in Gefahr','Alerte en cour','¡Alerta!','Alerta no pátio','Беда во дворе'],
+ '救援开始':['To the rescue','救出開始','구출 시작','Zur Rettung','Au secours !','Al rescate','Ao resgate','На помощь'],
+ '出 发 ！':['Let’s go!','行こう！','가자!','Los!','En route !','¡Vamos!','Vamos!','Вперёд!'],
+ '救 命 ！':['Help!','助けて！','살려 줘!','Hilfe!','Au secours !','¡Socorro!','Socorro!','Помогите!'],
+ '我 来 啦 ！':['I’m coming!','今行くよ！','내가 갈게요!','Ich komme!','J’arrive !','¡Ya voy!','Já vou!','Я иду!'],
+ 'AI 配音':['AI voice · ZH','AI音声・中国語','AI 음성 · 중국어','KI-Stimme · ZH','Voix IA · ZH','Voz IA · ZH','Voz IA · ZH','ИИ-голос · ZH'],
+ '跳过剧情':['Skip','スキップ','건너뛰기','Überspringen','Passer','Saltar','Pular','Пропустить'],
+ '我叫萌子。':['My name is Mengzi.','萌子です。','내 이름은 멍쯔야.','Ich heiße Mengzi.','Je m’appelle Mengzi.','Me llamo Mengzi.','Meu nome é Mengzi.','Меня зовут Мэнцзы.'],
+ '那天，我们正在星芽小学上语文课。':['It all started in Chinese class at Xingya Elementary.','あの日、星芽小学校で国語の授業を受けていた。','그날 싱야 초등학교에서 국어 수업을 듣고 있었어.','Es begann im Chinesischunterricht der Xingya-Grundschule.','Tout a commencé en cours de chinois à l’école Xingya.','Todo empezó en clase de chino en el colegio Xingya.','Tudo começou na aula de chinês da escola Xingya.','Всё началось на уроке китайского в школе Синъя.'],
+ '全体老师请注意！':['Attention, all teachers!','先生方にお知らせします！','선생님들께 알립니다!','Achtung, alle Lehrkräfte!','À tous les enseignants !','¡Atención, profesores!','Atenção, professores!','Внимание всем учителям!'],
+ '请立刻到操场集合！':['Report to the playground immediately!','ただちに校庭に集合してください！','지금 바로 운동장에 모여 주세요!','Sofort auf dem Schulhof versammeln!','Rendez-vous immédiatement dans la cour !','¡Acudan al patio de inmediato!','Reúnam-se no pátio agora mesmo!','Немедленно соберитесь во дворе!'],
+ '同学们，先自己读课文。':['Class, read the story on your own.','みんな、教科書を読んでいてね。','여러분, 각자 교과서를 읽고 있어요.','Kinder, lest den Text bitte leise für euch.','Les enfants, lisez le texte en silence.','Seguid leyendo en silencio, clase.','Turma, leiam o texto em silêncio.','Ребята, почитайте пока про себя.'],
+ '老师去去就回。':['I’ll be right back.','すぐ戻るから。','선생님 금방 올게요.','Ich bin gleich zurück.','Je reviens tout de suite.','Vuelvo enseguida.','Já volto.','Я скоро вернусь.'],
+ '课文都读了三遍了……':['We’ve read it three times already…','もう三回も読んだのに……','벌써 세 번이나 읽었는데…','Schon dreimal gelesen …','On l’a déjà lu trois fois…','Ya lo hemos leído tres veces…','Já lemos três vezes…','Прочитали уже три раза…'],
+ '语文老师怎么还没回来？':['Why isn’t our teacher back yet?','先生、どうしてまだ帰ってこないの？','선생님은 왜 아직 안 오시지?','Wo bleibt unsere Lehrerin?','Pourquoi la maîtresse ne revient pas ?','¿Por qué no ha vuelto la profe?','Por que a professora ainda não voltou?','Почему учительница не возвращается?'],
+ '走，咱们去找老师！':['Come on, let’s go find her!','ねえ、先生を探しに行こう！','가자, 선생님을 찾으러 가자!','Kommt, wir suchen sie!','Allez, on va la chercher !','¡Vamos a buscarla!','Vamos procurar a professora!','Пойдёмте её искать!'],
+ '我们跑过空荡荡的走廊，直奔操场。':['We raced down the empty hall to the playground.','がらんとした廊下を駆け抜けて、校庭へ向かった。','텅 빈 복도를 달려 곧장 운동장으로 갔어.','Wir rannten durch den leeren Flur auf den Schulhof.','On a traversé le couloir désert en courant vers la cour.','Cruzamos el pasillo vacío a toda prisa hasta el patio.','Corremos pelo corredor vazio até o pátio.','По пустому коридору мы выбежали во двор.'],
+ '快看！是语文老师！':['Look! There she is!','見て！ 先生だ！','저기 봐! 선생님이야!','Da! Unsere Lehrerin!','Regardez ! La maîtresse !','¡Mirad! ¡Es la profe!','Olhem! É a professora!','Смотрите! Вот она!'],
+ '一群丧尸正在攻击她！':['A whole horde of zombies is attacking her!','ゾンビの群れに襲われてる！','좀비 떼가 선생님을 공격하고 있어!','Eine Horde Zombies greift sie an!','Une horde de zombies l’attaque !','¡La está atacando una horda de zombis!','Uma horda de zumbis está atacando ela!','На неё напала целая толпа зомби!'],
+ '老师，快躲开！':['Watch out, Miss!','先生、よけて！','선생님, 피해요!','Vorsicht, schnell weg da!','Maîtresse, attention !','¡Profe, cuidado!','Professora, cuidado!','Осторожно! В сторону!'],
+ '我来救你了！':['I’ll get you out of there!','今、助けに行くよ！','제가 구해 드릴게요!','Ich rette Sie!','Je viens vous sauver !','¡Voy a salvarla!','Vou salvar você!','Я вас спасу!']
+}

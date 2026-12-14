@@ -43,10 +43,30 @@ function drawKit(a) {
     if(!(r>0))return
     c.beginPath();c.strokeStyle=col;c.lineWidth=width;c.arc(x,y,r,-Math.PI/2,Math.PI*(part==null?2:part*2)-Math.PI/2);c.stroke()
   }
+  // Offscreen mocks and older clients can omit measureText. Bound the cache as timers change.
+  const metrics=new Map()
+  function width(str,size,weight){
+    const text=a.tr(str),font=(weight||'bold')+' '+size+'px sans-serif'
+    const key=font+'|'+text
+    if(metrics.has(key))return metrics.get(key)
+    const prev=c.font
+    c.font=font
+    const result=c.measureText&&c.measureText(text)
+    c.font=prev
+    const value=result&&result.width>0?result.width:
+      Array.from(text).reduce((w,ch)=>w+size*(ch.charCodeAt(0)>0x2e7f?1:.59),0)
+    if(metrics.size>=512)metrics.clear()
+    metrics.set(key,value)
+    return value
+  }
   function txt(str,x,y,size,col,stroke,align,maxw,weight){
     c.textAlign=align||'center';c.textBaseline='middle';c.lineJoin='round'
+    const s=a.tr(str)
+    if(maxw&&a.lang!=='zh'&&s.length*size>maxw){
+      const w=width(s,size,weight)
+      if(w>maxw)size=Math.max(size*.76,size*maxw/w)
+    }
     c.font=(weight||'bold')+' '+size+'px sans-serif'
-    const s=String(str)
     if(stroke){c.lineWidth=stroke;c.strokeStyle=INK;c.strokeText(s,x,y,maxw||2500)}
     c.fillStyle=col||WHITE;c.fillText(s,x,y,maxw||2500)
   }
@@ -83,15 +103,22 @@ function drawKit(a) {
     if(hover)frame(left+b,top+b,w-b*2,h-b*2,'rgba(255,255,255,.13)',r-1)
     if(h>41){rect(left+10,top+6,13,2,'#fffeda');rect(left+8,top+8,3,3,'#fffeda')}
     const scale=sz||Math.floor(h*.45),cy=top+h/2+.5
+    // 图标与译文作为整体居中，文字最长时也要给边框留出间距。
+    const hero=pic==='hero'
+    const imageWidth=hero?h*.57:Math.min(h*.65,scale*(pic==='play'?.85:1.28))
+    const gap=Math.min(6,scale*.35)
+    const slot=pic&&label?imageWidth+gap:0
+    const labelWidth=Math.max(1,w-(pic?14:12)-slot)
     if(pic){
-      if(pic==='hero') a.sprites.draw(c,'hero',label?left+23:x+2,cy+h*.36,h*.79,1,0,0)
-      else icon(pic,label?x-(scale*label.replace(/ /g,'').length*.51+7):x,cy,label?Math.min(h*.65,scale*(pic==='play'?.85:1.28)):h*.5)
+      const ix=label?x-(Math.min(labelWidth,width(label,scale))+gap)/2:x
+      if(hero)a.sprites.draw(c,'hero',ix+2,cy+h*.36,h*.79,1,0,0)
+      else icon(pic,ix,cy,label?imageWidth:h*.5)
     }
     if(label){
-      const xx=x+(pic?scale*.76:0)
-      if(t[4]===WHITE)txt(label,xx,cy+1.25,scale,t[3],1.2,null,w-(pic?h:12))
-      else txt(label,xx,cy+1.3,scale,t[1],0,null,w-(pic?h:12))
-      txt(label,xx,cy,scale,t[4],(style==='sun'&&h>44)?0.65:0,null,w-(pic?h:12))
+      const xx=x+slot/2
+      if(t[4]===WHITE)txt(label,xx,cy+1.25,scale,t[3],1.2,null,labelWidth)
+      else txt(label,xx,cy+1.3,scale,t[1],0,null,labelWidth)
+      txt(label,xx,cy,scale,t[4],(style==='sun'&&h>44)?0.65:0,null,labelWidth)
     }
   }
   function shadow(x,y,width){
@@ -105,6 +132,6 @@ function drawKit(a) {
     rect(x+2,y+2,n,h-4,shade);rect(x+2,y+2,n,h-6,main);rect(x+2,y+2,n,Math.max(1,h*.17),light)
   }
   function veil(alpha){rect(0,0,a.W,a.H,'rgba(15,13,40,'+alpha+')')}
-  return {rect,line,frame,oval,ring,txt,icon,numbers,panel,area,hot,btn,shadow,bar,veil}
+  return {rect,line,frame,oval,ring,txt,width,icon,numbers,panel,area,hot,btn,shadow,bar,veil}
 }
 module.exports={drawKit,INK,CREAM,SUN,WHITE,tones,clamp,timeText,sceneNames,tau}

@@ -7,6 +7,7 @@ const {drawKit,clamp,INK,SUN}=require('./draw')
 const {menus}=require('./menu')
 const {makeField}=require('./field')
 const {makeStory}=require('./story')
+const {languages,matchLanguage,localeOf,translator}=require('./i18n')
 const storeKey='mengzi.school.v1'
 const wasd=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowRight','ArrowLeft']
 function createApp(host){
@@ -34,6 +35,14 @@ function createApp(host){
     icon:makeIcons(host.makeCanvas),sprites:createSprites(host.makeCanvas),canExpand:!!host.fullscreen,sim:null,attackHeld:false,
     joy:null,pressed:null,tab:0,keysUsed:false,tryRun:false,ultimateFx:0,noteTime:0,thanksTime:0,punch:0,
     saveError:''}
+  const deviceLanguage=localeOf(host.languages)
+  function setLanguage(lang){
+    a.lang=lang
+    a.tr=translator(lang)
+    if(host.languageChanged)host.languageChanged(lang,a.tr)
+  }
+  // 明确指定的试玩链接只影响本次打开，手动选择时才写入存档。
+  setLanguage(matchLanguage(host.preferredLanguage)||matchLanguage(store.language)||deviceLanguage)
   a.sprites.setLook(store.look)
   const sound=createSound(host.wx)
   sound.enable(!store.mute)
@@ -94,8 +103,8 @@ function createApp(host){
   function begin(endless=false){
     if(endless&&run.cleared[stages.length-1]!==true)return
     a.newRecord=false
-    a.sim=create(endless?{width:a.W,height:a.H,endless:true}:
-      {width:a.W,height:a.H,stage:run.current,carry:run.slots[run.current-1]})
+    const mode=endless?{endless:true}:{stage:run.current,carry:run.slots[run.current-1]}
+    a.sim=create({...mode,width:a.W,height:a.H,tr:a.tr})
     a.sprites.setLook(store.look)
     a.keysUsed=false;a.thanksTime=0;a.noteTime=0;a.ultimateFx=0;a.punch=0
     a.introFx=0;hitStop=0;clean();show('briefing')
@@ -141,6 +150,24 @@ function createApp(host){
   }
   function act(id){
     if(!id)return
+    if(id==='language'&&a.page==='start'){
+      sound.play('click')
+      a.languageCursor=languages.findIndex(entry=>entry[0]===a.lang)
+      show('language')
+      return
+    }
+    if(a.page==='language'&&id.startsWith('lang-')){
+      const selection=id.slice(5)
+      if(selection==='auto')delete store.language
+      else if(matchLanguage(selection))store.language=selection
+      else return
+      setLanguage(store.language||deviceLanguage)
+      if(host.languageSelected)host.languageSelected(store.language)
+      sound.play('click')
+      persist()
+      show('start')
+      return
+    }
     if(id==='deploy'&&a.page==='briefing'){
       sound.enable(!store.mute)
       clean();show('battle')
@@ -180,7 +207,7 @@ function createApp(host){
     }
     if(id==='special'){
       if(a.sim.energy>=100&&!a.sim.superTime){ult=true;hitStop=0;a.noteTime=0}
-      else note(a.sim.superTime?'必杀释放中，剩余 '+Math.floor(a.sim.energy/100)+' 次':'连击蓄能  '+Math.floor(a.sim.energy%100)+'%')
+      else note(a.sim.superTime?a.tr('必杀释放中，剩余 {0} 次',Math.floor(a.sim.energy/100)):a.tr('连击蓄能  {0}%',Math.floor(a.sim.energy%100)))
       return
     }
     if(id==='sound'){
@@ -274,6 +301,16 @@ function createApp(host){
     keys[code]=true
     if(a.page==='loading')return
     if(a.page==='story'&&['Enter','Space','Escape'].includes(code)){act('skip');return}
+    if(a.page==='start'&&code==='KeyG'){act('language');return}
+    if(a.page==='language'){
+      const count=languages.length,dir={ArrowUp:-3,ArrowDown:3,ArrowLeft:-1,ArrowRight:1}[code]
+      if(dir){a.languageCursor=(a.languageCursor+dir+count)%count;a.hover=null}
+      if(code==='Enter'||code==='Space')act('lang-'+languages[a.languageCursor][0])
+      if(/^Digit[1-9]$/.test(code))act('lang-'+languages[Number(code.slice(-1))-1][0])
+      if(code==='Digit0')act('lang-auto')
+      if(code==='Escape'||code==='KeyG')act('close')
+      return
+    }
     if(code==='KeyM'){act('sound');return}
     if(code==='KeyE'&&(a.page==='start'||a.page==='record')){act('endless');return}
     if(a.page==='briefing'){
@@ -365,7 +402,7 @@ function createApp(host){
     }
     if(warning&&a.t<warningUntil&&a.page!=='result'&&a.page!=='record'){
       d.frame(a.W/2-181,a.T+7,362,32,INK,3)
-      d.txt(warning,a.W/2,a.T+23,15,SUN)
+      d.txt(warning,a.W/2,a.T+23,15,SUN,0,'center',346)
     }
     c.restore()
     if(host.rendered)host.rendered(a)

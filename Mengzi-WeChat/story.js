@@ -163,7 +163,7 @@ function makeStory(a,d,host){
       hero(px,base,176*k,1,t*15,u>.34&&u<.63?1:0,(u-.34)/.29)
       const dist=clamp((u-.45)*3,0,1)
       icon('plane',px+50+dist*W*.72,base-61*k-dist*90,58*k,-.18)
-      if(u>.57)txt('我 来 啦 ！',x+W*.201,base-153*k,34*k,SUN,6)
+      if(u>.57)txt('我 来 啦 ！',x+W*.201,base-153*k,34*k,SUN,6,'center',W*.54)
     }
     if(j<.15&&n>0)veil(.67*(1-j/.15))
     const nm=n===1?'校园广播':n===2?'语文老师':a.store.name
@@ -173,15 +173,15 @@ function makeStory(a,d,host){
     frame(l,bottom-bh,boxWidth,bh,INK,5)
     frame(l+3,bottom-bh+3,boxWidth-6,bh-6,'#fff3d1',4)
     frame(l+6,bottom-bh+6,boxWidth-12,bh-12,'#333361',3)
-    const tag=Math.max(92,30+nm.length*16)
+    const tag=Math.max(92,Math.ceil(d.width(nm,15))+28)
     frame(l+14,bottom-bh-16,tag,29,INK,3)
     frame(l+17,bottom-bh-13,tag-6,23,n===2?'#ff96be':n===1?'#66dfff':SUN,2)
     txt(nm,l+14+tag/2,bottom-bh-1,15,INK)
     lines.forEach((s,i)=>txt(s,x,bottom-bh/2+(i-(lines.length-1)/2)*23+1,18,WHITE,0,'center',boxWidth-55))
     for(let m=0;m<labels.length;m++)rect(l+boxWidth-118+m*14,bottom-12,10,3,m<=n?SUN:'#706c9f')
     frame(a.L+9,a.T+9,132,26,INK,3)
-    txt('0'+(n+1)+'   '+labels[n],a.L+75,a.T+23,13,WHITE)
-    if(n===0)txt('AI 配音',W-a.R-56,a.T+(a.capsule?94:53),10.5,WHITE,2.8)
+    txt('0'+(n+1)+'   '+a.tr(labels[n]),a.L+75,a.T+23,13,WHITE,0,'center',120)
+    if(n===0)txt('AI 配音',W-a.R-56,a.T+(a.capsule?94:53),10.5,WHITE,2.8,'center',94)
     btn('skip',W-a.R-56,a.T+(a.capsule?65:24),87,29,'跳过剧情','navy',null,13)
     btn('sound',a.L+164,a.T+21,30,28,'','navy',a.store.mute?'muted':'audio')
   }

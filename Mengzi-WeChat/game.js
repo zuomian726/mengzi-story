@@ -34,7 +34,17 @@ function bind(input){
   if(wx.onAudioInterruptionBegin)wx.onAudioInterruptionBegin(()=>input.visibility(true))
   if(wx.onAudioInterruptionEnd)wx.onAudioInterruptionEnd(()=>input.visibility(false))
 }
+function systemLanguage(){
+  for(const method of ['getAppBaseInfo','getSystemInfoSync']){
+    try{
+      const info=wx[method]&&wx[method]()
+      if(info&&info.language)return info.language
+    }catch(_){}
+  }
+  return ''
+}
 createApp({
+  languages:[systemLanguage()],
   wx,canvas,makeCanvas,size,bind,touch:true,
   frame:fn=>requestAnimationFrame(fn),
   read:key=>wx.getStorageSync(key),

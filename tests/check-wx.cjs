@@ -1075,7 +1075,7 @@ if(process.argv.includes('--music')){lowMusic();return}
 boot()
 const initial=clone(app.store.run)
 assert.deepEqual(initial,{current:1,slots:[null],cleared:[]})
-tap('help');assert(screenText.includes('v1.18'))
+tap('help');assert(screenText.includes('v1.19'))
 for(const part of ['存活3分钟','每人助战30秒','存活10秒','每20秒','9次存活奖励','每击败60只','必杀最多攒3次','最后20秒','反扑10秒']){
   assert(compactText(screenText.join('')).includes(part),'帮助页未说明「'+part+'」')
 }

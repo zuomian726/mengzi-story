@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="media/icon.png">
   <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="locales.js"></script>
-  <script defer src="site.js?v=2"></script>
+  <script defer src="locales.js?v=3"></script>
+  <script defer src="site.js?v=3"></script>
 </head>
 <body>
   <header>
@@ -33,7 +33,7 @@
         <div class="actions">
           <div class="buttons">
             <a class="button primary" href="play/"><span class="triangle"></span><span data-text="play">Play now</span></a>
-            <a class="button secondary" href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html">
+            <a class="button secondary" id="offline" href="play/index.html" download="Mengzi-Story-1.19.html">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>
               <span data-text="download">Play offline</span>
             </a>
@@ -48,7 +48,7 @@
             </button>
             <video id="film" src="media/preview.mp4" hidden controls playsinline preload="none" poster="media/cover.webp"></video>
           </div>
-          <div class="rail"><i></i><i></i><i></i><span>V 1.18</span></div>
+          <div class="rail"><i></i><i></i><i></i><span>V 1.19</span></div>
         </div>
       </div>
     </section>
@@ -83,7 +83,7 @@
     <div class="wrap saves"><p data-text="save"></p></div>
   </main>
   <footer><div class="wrap"><b>watson · Mengzi Story</b>
-    <a href="play/" data-text="play">Play now</a><a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0">GitHub ↗</a>
+    <a href="play/" data-text="play">Play now</a><a href="https://github.com/zuomian726/mengzi-story">GitHub ↗</a>
   </div></footer>
   <dialog id="viewer">
     <div class="bar">

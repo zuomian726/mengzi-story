@@ -1,18 +1,18 @@
 <h1 align="center">Mengzi Story · ¡Zombis en el recreo!</h1>
 
 <p align="center">
-  <a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0"><img src="../docs/media/build.svg" alt="v1.18" width="100"></a> <a href="https://zuomian726.github.io/mengzi-story/play/"><img src="../docs/media/browser.svg" alt="Jugar ahora" width="110"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=es#wechat"><img src="../docs/media/mini.svg" alt="Jugar en WeChat" width="98"></a> <a href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html"><img src="../docs/media/offline.svg" alt="Jugar sin conexión" width="108"></a>
+  <a href="https://github.com/zuomian726/mengzi-story"><img src="../docs/media/build.svg" alt="v1.19" width="100"></a> <a href="https://zuomian726.github.io/mengzi-story/play/?lang=es"><img src="../docs/media/browser.svg" alt="Jugar ahora" width="110"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=es#wechat"><img src="../docs/media/mini.svg" alt="Jugar en WeChat" width="98"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=es#offline"><img src="../docs/media/offline.svg" alt="Jugar sin conexión" width="108"></a>
 </p>
 <p align="center">
   <a href="../README.md">English</a> | <a href="../i18n/README.de.md">Deutsch</a> | <b>Español</b> | <a href="../i18n/README.fr.md">Français</a> | <a href="../i18n/README.ja.md">日本語</a> | <a href="../i18n/README.ko.md">한국어</a> | <a href="../i18n/README.pt.md">Português</a> | <a href="../i18n/README.ru.md">Русский</a> | <a href="../i18n/README.zh.md">中文</a>
 </p>
 
 <p align="center">
-  <b><a href="https://zuomian726.github.io/mengzi-story/play/">▶ Jugar ahora</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es#wechat">Jugar en WeChat</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es">Página del juego</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es#movie">Ver partida · 0:36</a>　·　<a href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html">Jugar sin conexión</a></b>
+  <b><a href="https://zuomian726.github.io/mengzi-story/play/?lang=es">▶ Jugar ahora</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es#wechat">Jugar en WeChat</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es">Página del juego</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es#movie">Ver partida · 0:36</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=es#offline">Jugar sin conexión</a></b>
 </p>
 
 <p align="center">
-  <a href="https://zuomian726.github.io/mengzi-story/play/"><img src="../docs/media/cover.png" alt="Mengzi Story · ¡Zombis en el recreo!" width="900"></a>
+  <a href="https://zuomian726.github.io/mengzi-story/play/?lang=es"><img src="../docs/media/cover.png" alt="Mengzi Story · ¡Zombis en el recreo!" width="900"></a>
 </p>
 
 > «Seguid leyendo en silencio. Vuelvo enseguida». Ya van tres lecturas y la profe sigue sin aparecer. La encuentras en la pista del colegio Xingya, rodeada de zombis. ¡A por ella, Mengzi!
@@ -22,10 +22,6 @@
 <a href="../docs/media/wechat.jpg"><img align="right" alt="Jugar en WeChat" src="../docs/media/wechat.jpg" width="172"></a>
 
 Escanea el código con WeChat o mantenlo pulsado dentro de WeChat para abrir la versión disponible allí.
-
-**Menús y voces en chino · Teclado o pantalla táctil**
-
-Gira el móvil en horizontal. Toca 开始游戏 y, tras la historia, 开始行动. Arrastra a la izquierda para moverte y toca 出招 tres veces a la derecha para golpear el suelo.
 
 <br clear="both">
 
@@ -50,6 +46,10 @@ Rescata a tres personas, sobrevive tres minutos y vence al jefe. Guarda un espec
 
 ## Cómo jugar
 
+**9 idiomas · Voces en chino · Teclado o pantalla táctil**
+
+Gira el móvil en horizontal. Toca «Jugar» y, tras la historia, «¡Vamos!». Arrastra a la izquierda para moverte y toca Golpe tres veces a la derecha para golpear el suelo. Para cambiar de idioma, toca el globo del menú principal o pulsa G.
+
 | Cómo jugar | ⌨ | Cómo jugar | ⌨ |
 | --- | --- | --- | --- |
 | Empezar / saltar / salir | `Enter` | Especial | `L / E` |
@@ -57,7 +57,7 @@ Rescata a tres personas, sobrevive tres minutos y vence al jefe. Guarda un espec
 | Combo de tres golpes | `J × 3` | Pausa | `P / Esc` |
 | Impulso | `K / Space` | Sonido | `M` |
 
-[Jugar sin conexión](https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html) · Descarga el HTML y ábrelo en el navegador de tu ordenador incluso sin conexión. El progreso se guarda en el navegador. La web, el archivo y WeChat tienen partidas independientes. No necesitas cuenta.
+[Jugar sin conexión](https://zuomian726.github.io/mengzi-story/?lang=es#offline) · Descarga el HTML y ábrelo en el navegador de tu ordenador incluso sin conexión. El progreso se guarda en el navegador. La web, el archivo y WeChat tienen partidas independientes. No necesitas cuenta.
 
 ## Compilar y probar
 
@@ -72,5 +72,5 @@ node tests/run.cjs
 ---
 
 <p align="center">
-  🎮 <a href="https://github.com/zuomian726">watson</a> · <a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0">v1.18</a> · <a href="https://zuomian726.github.io/mengzi-story/?lang=es">Página del juego</a>
+  🎮 <a href="https://github.com/zuomian726">watson</a> · <a href="https://github.com/zuomian726/mengzi-story">v1.19</a> · <a href="https://zuomian726.github.io/mengzi-story/?lang=es">Página del juego</a>
 </p>

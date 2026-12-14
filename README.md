@@ -1,18 +1,18 @@
 <h1 align="center">Mengzi Story · Zombies at Recess!</h1>
 
 <p align="center">
-  <a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0"><img src="docs/media/build.svg" alt="v1.18" width="100"></a> <a href="https://zuomian726.github.io/mengzi-story/play/"><img src="docs/media/browser.svg" alt="Play now" width="110"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=en#wechat"><img src="docs/media/mini.svg" alt="Play in WeChat" width="98"></a> <a href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html"><img src="docs/media/offline.svg" alt="Play offline" width="108"></a>
+  <a href="https://github.com/zuomian726/mengzi-story"><img src="docs/media/build.svg" alt="v1.19" width="100"></a> <a href="https://zuomian726.github.io/mengzi-story/play/?lang=en"><img src="docs/media/browser.svg" alt="Play now" width="110"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=en#wechat"><img src="docs/media/mini.svg" alt="Play in WeChat" width="98"></a> <a href="https://zuomian726.github.io/mengzi-story/?lang=en#offline"><img src="docs/media/offline.svg" alt="Play offline" width="108"></a>
 </p>
 <p align="center">
   <b>English</b> | <a href="i18n/README.de.md">Deutsch</a> | <a href="i18n/README.es.md">Español</a> | <a href="i18n/README.fr.md">Français</a> | <a href="i18n/README.ja.md">日本語</a> | <a href="i18n/README.ko.md">한국어</a> | <a href="i18n/README.pt.md">Português</a> | <a href="i18n/README.ru.md">Русский</a> | <a href="i18n/README.zh.md">中文</a>
 </p>
 
 <p align="center">
-  <b><a href="https://zuomian726.github.io/mengzi-story/play/">▶ Play now</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en#wechat">Play in WeChat</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en">Game page</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en#movie">Watch gameplay · 0:36</a>　·　<a href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html">Play offline</a></b>
+  <b><a href="https://zuomian726.github.io/mengzi-story/play/?lang=en">▶ Play now</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en#wechat">Play in WeChat</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en">Game page</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en#movie">Watch gameplay · 0:36</a>　·　<a href="https://zuomian726.github.io/mengzi-story/?lang=en#offline">Play offline</a></b>
 </p>
 
 <p align="center">
-  <a href="https://zuomian726.github.io/mengzi-story/play/"><img src="docs/media/cover.png" alt="Mengzi Story · Zombies at Recess!" width="900"></a>
+  <a href="https://zuomian726.github.io/mengzi-story/play/?lang=en"><img src="docs/media/cover.png" alt="Mengzi Story · Zombies at Recess!" width="900"></a>
 </p>
 
 > “Read quietly. I’ll be right back.” Three readings later, your teacher is still missing. You find her on the running track at Xingya Elementary, surrounded by zombies. Grab your schoolbag, Mengzi!
@@ -23,13 +23,9 @@
 
 Scan with WeChat, or press and hold the code inside WeChat. The mini game opens the version available in WeChat.
 
-**Chinese dialogue & menus · Keyboard or touch**
-
-Turn your phone sideways. Tap 开始游戏, then 开始行动 after the story. Drag on the left to move and tap 出招 on the right three times for a ground slam.
-
 <br clear="both">
 
-## The first bell
+## Your first rescue
 
 **8 Stages　·　24 Allies　·　12 Skills**
 
@@ -50,6 +46,10 @@ Rescue three people, survive three minutes and beat the boss. Save a special for
 
 ## How to play
 
+**9 languages · Chinese audio · Keyboard or touch**
+
+Turn your phone sideways. Tap “Start”, then “Go!” after the story. Drag on the left to move and tap Hit on the right three times for a ground slam. Use the globe on the title screen or press G to change languages.
+
 | How to play | ⌨ | How to play | ⌨ |
 | --- | --- | --- | --- |
 | Start / skip / deploy | `Enter` | Special | `L / E` |
@@ -57,7 +57,7 @@ Rescue three people, survive three minutes and beat the boss. Save a special for
 | Three-hit combo | `J × 3` | Pause | `P / Esc` |
 | Dash | `K / Space` | Sound | `M` |
 
-[Play offline](https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html) · Download the HTML file and open it in a desktop browser, even offline. Saves stay in this browser. The website, local file and WeChat have separate saves. No account needed.
+[Play offline](https://zuomian726.github.io/mengzi-story/?lang=en#offline) · Download the HTML file and open it in a desktop browser, even offline. Saves stay in this browser. The website, local file and WeChat have separate saves. No account needed.
 
 ## Build and test
 
@@ -72,5 +72,5 @@ node tests/run.cjs
 ---
 
 <p align="center">
-  🎮 <a href="https://github.com/zuomian726">watson</a> · <a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0">v1.18</a> · <a href="https://zuomian726.github.io/mengzi-story/?lang=en">Game page</a>
+  🎮 <a href="https://github.com/zuomian726">watson</a> · <a href="https://github.com/zuomian726/mengzi-story">v1.19</a> · <a href="https://zuomian726.github.io/mengzi-story/?lang=en">Game page</a>
 </p>
