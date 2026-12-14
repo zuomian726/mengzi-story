@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 570">
+  <defs>
+    <path id="spark" d="M-2 -10h4v8h8v4H2v8h-4V2h-8v-4h8Z" fill="#fffbd9"/>
+    <pattern id="stars" width="286" height="224" patternUnits="userSpaceOnUse">
+      <path d="M10 22h4v4h-4zM64 180h3v3h-3zM220 40h4v4h-4zM153 139h3v3h-3zM255 66h3v3h-3z" fill="#9bd6fc"/>
+    </pattern>
+    <path id="cloud" d="M0 0v-11h21v-9h13v-10h34v-12h14v-12h55v11h14v12h12v10h21v-7h31v13h13v6h18V0Z"/>
+  </defs>
+  <rect width="1600" height="570" fill="url(#stars)" opacity=".58"/>
+  <g opacity=".55"><use href="#spark" x="73" y="181"/><use href="#spark" x="709" y="124"/><use href="#spark" x="1419" y="53"/><use href="#spark" x="1529" y="410"/><use href="#spark" x="103" y="438"/><use href="#spark" x="689" y="490"/></g>
+  <g fill="#b2eaff" opacity=".12"><use href="#cloud" x="-70" y="390"/><use href="#cloud" x="1430" y="276"/><use href="#cloud" x="760" y="63"/><use href="#cloud" x="1190" y="505"/></g>
+  <path fill="#212c88" opacity=".35" d="M0 570v-44h50v-38h12v-15h8v15h28v44h74v21h103v-7h106v12h106v-13h85v-12h40v-34h28v-10h8v10h26v38h41v-21h82v14h46v12h78v-30h50v22h128v-10h82v27h54v-15h74v-20h43v-10h19v-26h56v31h45v-46h27v-25h9v25h25v45h83v-21h90v61Z"/>
+</svg>

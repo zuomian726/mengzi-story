@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+.env*
+*.log
+*.zip
+*.pem
+*.key
+*.p12
+*.keystore
+*.private.config.json
+project.config.json
+!Mengzi-WeChat/project.config.json
+.coverage/
+coverage/
+.cache/
+dist/

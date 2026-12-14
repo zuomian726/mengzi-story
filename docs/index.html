@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a45">
+  <title>Mengzi Story · 萌子物语之一来丧尸了</title>
+  <meta name="description" content="A pixel-art school rescue by watson. Play on the web, scan with WeChat, or download a single offline HTML. 萌子物语，在线试玩、微信扫码、离线下载。">
+  <meta property="og:title" content="Mengzi Story · 萌子物语之一来丧尸了">
+  <meta property="og:image" content="https://zuomian726.github.io/mengzi-story/media/cover.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="locales.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="author" href="https://github.com/zuomian726"><img src="media/icon.png" width="40" height="40" alt="">watson</a>
+      <a class="scanNow" href="media/wechat.jpg"><svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h8v8H1zm2 2v4h4V3zm12-2h8v8h-8zm2 2v4h4V3zM1 15h8v8H1zm2 2v4h4v-4zm8-16h2v6h-2zm0 8h2v2h7v2h-4v5h-2v-5h-3zM1 11h7v2H1zm10 4h2v8h-2zm7 0h5v2h-3v3h-2zm-3 6h4v2h-4zm6-2h2v4h-2z" fill-rule="evenodd"/></svg><span data-text="wechat">WeChat</span></a>
+      <nav id="languages" aria-label="Language"></nav>
+      <a class="github" href="https://github.com/zuomian726/mengzi-story">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="sky">
+      <div class="wrap hero">
+        <div class="headline">
+          <h1><img class="logo" src="media/title.svg" alt="Mengzi Story"><span data-text="title">Zombies at Recess!</span></h1>
+          <p data-text="story"></p>
+        </div>
+        <div class="actions">
+          <div class="buttons">
+            <a class="button primary" href="play/"><span class="triangle"></span><span data-text="play">Play now</span></a>
+            <a class="button secondary" href="https://github.com/zuomian726/mengzi-story/releases/download/v1.18.0/Mengzi-Story-1.18.html">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>
+              <span data-text="download">Play offline</span>
+            </a>
+          </div>
+          <p class="info" data-text="info"></p>
+        </div>
+        <div class="cabinet" id="movie">
+          <div class="screen">
+            <button id="poster" type="button">
+              <img src="media/cover.png" width="1280" height="720" alt="萌子物语" fetchpriority="high">
+              <span class="watch"><i class="triangle"></i><span data-text="movie">Watch gameplay</span><time>0:36</time></span>
+            </button>
+            <video id="film" src="media/gameplay.mp4" hidden controls playsinline preload="none" poster="media/cover.png"></video>
+          </div>
+          <div class="rail"><i></i><i></i><i></i><span>V 1.18</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="strip">
+      <div class="wrap ribbon">
+        <div id="stats"></div>
+        <div class="wechat">
+          <a class="code" href="media/wechat.jpg"><img src="media/wechat.jpg" alt="WeChat" width="132" height="132"></a>
+          <div><a class="zoom" href="media/wechat.jpg"><strong data-text="wechat">Play in WeChat</strong> <span>⤢</span></a><p data-text="scan"></p></div>
+        </div>
+      </div>
+    </div>
+    <section class="wrap album" id="album">
+      <div class="bar"><h2 data-text="gallery">School album</h2>
+        <div class="controls"><button class="arrow" data-step="-1">←</button><output id="counter"></output><button class="arrow" data-step="1">→</button></div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div id="shots"></div>
+      <noscript><a href="media/gameplay.mp4">Gameplay · MP4</a></noscript>
+    </section>
+    <section class="wrap manual" id="guide">
+      <div>
+        <h2 data-text="mission"></h2>
+        <p data-text="route"></p><p data-text="goal"></p>
+      </div>
+      <div>
+        <h2 data-text="guide"></h2>
+        <p data-text="touch"></p>
+        <dl id="keys"></dl>
+      </div>
+    </section>
+    <div class="wrap saves"><p data-text="save"></p></div>
+  </main>
+  <footer><div class="wrap"><b>watson · Mengzi Story</b>
+    <a href="play/" data-text="play">Play now</a><a href="https://github.com/zuomian726/mengzi-story/releases/tag/v1.18.0">GitHub ↗</a>
+  </div></footer>
+  <dialog id="viewer">
+    <div class="bar">
+      <strong id="caption"></strong>
+      <div class="controls">
+        <button class="arrow" data-step="-1">←</button><button class="arrow" data-step="1">→</button>
+        <button class="arrow" id="close">×</button>
+      </div>
+    </div>
+    <img id="large" alt="">
+  </dialog>
+</body>
+</html>
